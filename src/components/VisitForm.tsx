@@ -1,50 +1,43 @@
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, useEffect, useRef, type FormEvent } from 'react';
 import { VISIT_SLOTS } from '../data/propertyData';
 
-interface SavedVisitRequest {
+interface FlashMessage {
   name: string;
-  phone: string;
   slotLabel: string;
 }
-
-const STORAGE_KEY = 'ramky_kosmos_visit_request';
 
 export function VisitForm() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [slot, setSlot] = useState(VISIT_SLOTS[0].value);
-  const [confirmation, setConfirmation] = useState<SavedVisitRequest | null>(null);
+  const [flash, setFlash] = useState<FlashMessage | null>(null);
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as SavedVisitRequest;
-        if (parsed && parsed.name && parsed.slotLabel) {
-          setConfirmation(parsed);
-        }
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
       }
-    } catch {
-      // ignore storage read errors
-    }
+    };
   }, []);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmedName = name.trim() || 'Guest';
-    const trimmedPhone = phone.trim();
     const slotObj = VISIT_SLOTS.find((s) => s.value === slot) ?? VISIT_SLOTS[0];
-    const request: SavedVisitRequest = {
-      name: trimmedName,
-      phone: trimmedPhone,
-      slotLabel: slotObj.label,
-    };
-    setConfirmation(request);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(request));
-    } catch {
-      // ignore storage write errors
+
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
     }
+
+    setFlash({ name: trimmedName, slotLabel: slotObj.label });
+    setName('');
+    setPhone('');
+
+    timerRef.current = window.setTimeout(() => {
+      setFlash(null);
+      timerRef.current = null;
+    }, 2000);
   };
 
   return (
@@ -141,27 +134,32 @@ export function VisitForm() {
             </span>
             <span>Request Walkthrough &amp; Details</span>
           </button>
-
-          {confirmation && (
-            <div className="bg-light-surface-variant border border-light-primary p-4 rounded-none flex items-start gap-3">
-              <span
-                className="material-symbols-outlined text-title-lg text-light-primary shrink-0"
-                aria-hidden="true"
-              >
-                check_circle
-              </span>
-              <div className="flex flex-col gap-0.5">
-                <span className="font-headline text-title-md text-light-primary">
-                  Visit Request Received
-                </span>
-                <span className="font-body text-body-md text-light-on-surface">
-                  Thank you, {confirmation.name}. Your walkthrough request for the 1,245 sq.ft West-facing 2 BHK (Tower A) on {confirmation.slotLabel} is noted.
-                </span>
-              </div>
-            </div>
-          )}
         </form>
       </div>
+
+      {/* 2-second transient confirmation flash on submit */}
+      {flash && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md bg-light-primary text-light-on-primary border border-light-primary-container shadow-lg px-4 py-3 flex items-start gap-3"
+        >
+          <span
+            className="material-symbols-outlined text-title-lg text-light-inverse-primary shrink-0"
+            aria-hidden="true"
+          >
+            check_circle
+          </span>
+          <div className="flex flex-col gap-0.5">
+            <span className="font-headline text-title-md text-light-on-primary">
+              Visit Request Received
+            </span>
+            <span className="font-body text-body-md text-light-inverse-on-surface">
+              Thank you, {flash.name}. Your request for {flash.slotLabel} is noted.
+            </span>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

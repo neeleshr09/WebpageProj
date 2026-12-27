@@ -74,7 +74,7 @@ export default function App() {
                   “Close to Town, Closer to Nature”
                 </p>
                 <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-surface-container-lowest text-balance">
-                  Sunlit <span className="italic font-semibold">2 BHK</span> Residence in Nallagandla
+                  Sunlit <span className="italic font-semibold">2BHK Flat</span> in Nallagandla
                 </h1>
                 <p className="font-body text-body-md text-light-surface-container-high max-w-prose text-pretty">
                   Ready-to-move 1,245 sq.ft West-facing home in a 15-acre gated community—complete
@@ -207,7 +207,7 @@ export default function App() {
               Smart Buyer Advantage
             </span>
             <h2 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
-              Why This <span className="italic font-semibold">1,245 sq.ft</span> 2 BHK
+              Why This <span className="italic font-semibold">1,245 sq.ft</span> 2BHK Flat
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

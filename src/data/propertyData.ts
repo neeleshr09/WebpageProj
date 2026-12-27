@@ -267,7 +267,7 @@ export const BUYER_ADVANTAGES: AdvantageItem[] = [
     icon: 'savings',
     eyebrow: 'Zero GST Advantage',
     title: 'Save 5% GST & Move In Today',
-    desc: 'Unlike under-construction towers, this ready-to-move West-facing 2 BHK carries zero GST and lets you move in or rent from day one.',
+    desc: 'Unlike under-construction towers, this ready-to-move West-facing 2BHK flat carries zero GST and lets you move in or rent from day one.',
     accent: true,
   },
   {
@@ -316,6 +316,12 @@ export const AMENITIES: AmenityItem[] = [
     title: '500 kW Solar & EV Charging',
     desc: 'Rooftop solar across all blocks + rainwater harvesting pits.',
     accent: true,
+  },
+  {
+    category: 'eco',
+    icon: 'local_grocery_store',
+    title: 'In-Campus Grocery Store',
+    desc: 'Daily essentials and fresh groceries inside the gate.',
   },
   {
     category: 'eco',
